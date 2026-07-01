@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APPLI STAGE SRX - RSK Editor</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- En-tête -->
+    <header class="scratch-header">
+      <div class="header-left">
+        <h1>⚽ RSK Programmer</h1>
+        <span class="badge">Robot Soccer Kit</span>
+      </div>
+      <div class="header-right">
+        <span class="status-dot online"></span>
+        <span class="status-text">Prêt</span>
+      </div>
+    </header>
+
+    <!-- Layout principal -->
+    <div class="main-layout">
+
+      <!-- Panneau gauche : Blocs RSK -->
+      <div class="blocks-panel">
+        <div class="panel-header">
+          <span>🧩 Blocs RSK</span>
+          <button class="btn-collapse" id="toggleBlocks">◀</button>
+        </div>
+
+        <!-- MENUS DÉROULANTS -->
+        <div class="accordion-container">
+
+          <!-- MENU 1 : CONNEXION -->
+          <div class="accordion-item">
+            <div class="accordion-header" data-target="tab-connexion">
+              <span class="accordion-icon">🔌</span>
+              <span class="accordion-title">Connexion</span>
+              <span class="accordion-arrow">▶</span>
+            </div>
+            <div class="accordion-content" id="tab-connexion">
+              <div class="scratch-block connection" draggable="true" data-code="with rsk.Client(host='127.0.0.1', key='') as client:">
+                <div class="block-label">🔌 Connexion</div>
+                <div class="block-slot">créer un client RSK</div>
+                <div class="block-code">with rsk.Client(host='127.0.0.1', key='') as client:</div>
+              </div>
+              <div class="scratch-block connection" draggable="true" data-code="import rsk">
+                <div class="block-label">📦 Import RSK</div>
+                <div class="block-slot">importer la bibliothèque RSK</div>
+                <div class="block-code">import rsk</div>
+              </div>
+              <div class="scratch-block connection" draggable="true" data-code="import numpy as np">
+                <div class="block-label">📦 Import NumPy</div>
+                <div class="block-slot">importer numpy</div>
+                <div class="block-code">import numpy as np</div>
+              </div>
+              <div class="scratch-block connection" draggable="true" data-code="import math">
+                <div class="block-label">📦 Import Math</div>
+                <div class="block-slot">importer math</div>
+                <div class="block-code">import math</div>
+              </div>
+              <div class="scratch-block connection" draggable="true" data-code="from rsk import constants">
+                <div class="block-label">📦 Import Constants</div>
+                <div class="block-slot">importer les constantes</div>
+                <div class="block-code">from rsk import constants</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MENU 2 : ROBOT -->
+          <div class="accordion-item">
+            <div class="accordion-header" data-target="tab-robot">
+              <span class="accordion-icon">🤖</span>
+              <span class="accordion-title">Robot</span>
+              <span class="accordion-arrow">▶</span>
+            </div>
+            <div class="accordion-content" id="tab-robot">
+              <div class="scratch-block robot" draggable="true" data-code="client.green1">
+                <div class="block-label">🤖 Robot Vert 1</div>
+                <div class="block-slot">robot <span class="text">vert 1</span></div>
+                <div class="block-code">client.green1</div>
+              </div>
+              <div class="scratch-block robot" draggable="true" data-code="client.green2">
+                <div class="block-label">🤖 Robot Vert 2</div>
+                <div class="block-slot">robot <span class="text">vert 2</span></div>
+                <div class="block-code">client.green2</div>
+              </div>
+              <div class="scratch-block robot" draggable="true" data-code="client.blue1">
+                <div class="block-label">🤖 Robot Bleu 1</div>
+                <div class="block-slot">robot <span class="text">bleu 1</span></div>
+                <div class="block-code">client.blue1</div>
+              </div>
+              <div class="scratch-block robot" draggable="true" data-code="client.blue2">
+                <div class="block-label">🤖 Robot Bleu 2</div>
+                <div class="block-slot">robot <span class="text">bleu 2</span></div>
+                <div class="block-code">client.blue2</div>
+              </div>
+              <div class="scratch-block robot" draggable="true" data-code="client.robots['green'][1]">
+                <div class="block-label">🤖 Robot Dynamique</div>
+                <div class="block-slot">robot <span class="text">[couleur][numéro]</span></div>
+                <div class="block-code">client.robots['green'][1]</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MENU 3 : MOUVEMENT -->
+          <div class="accordion-item">
+            <div class="accordion-header" data-target="tab-mouvement">
+              <span class="accordion-icon">🏃</span>
+              <span class="accordion-title">Mouvement</span>
+              <span class="accordion-arrow">▶</span>
+            </div>
+            <div class="accordion-content" id="tab-mouvement">
+              <div class="scratch-block motion" draggable="true" data-code="client.green1.control(0.25, 0, 0)">
+                <div class="block-label">🏃 Avancer</div>
+                <div class="block-slot">avancer à <span class="number">0.25</span> m/s</div>
+                <div class="block-code">client.green1.control(0.25, 0, 0)</div>
+              </div>
+              <div class="scratch-block motion" draggable="true" data-code="client.green1.control(0, 0, math.radians(30))">
+                <div class="block-label">🔄 Tourner</div>
+                <div class="block-slot">tourner à <span class="number">30</span> deg/s</div>
+                <div class="block-code">client.green1.control(0, 0, math.radians(30))</div>
+              </div>
+              <div class="scratch-block motion" draggable="true" data-code="client.green1.goto((0.2, 0.5, 1.2))">
+                <div class="block-label">🎯 Aller à</div>
+                <div class="block-slot">aller à <span class="text">(x, y, theta)</span></div>
+                <div class="block-code">client.green1.goto((0.2, 0.5, 1.2))</div>
+              </div>
+              <div class="scratch-block motion" draggable="true" data-code="client.green1.goto((0.2, 0.5, 1.2), wait=False)">
+                <div class="block-label">🔄 Aller à (non-bloquant)</div>
+                <div class="block-slot">aller à sans attendre</div>
+                <div class="block-code">client.green1.goto((0.2, 0.5, 1.2), wait=False)</div>
+              </div>
+              <div class="scratch-block motion" draggable="true" data-code="robot.control(0.25, 0, 0)">
+                <div class="block-label">🏃 Contrôle robot</div>
+                <div class="block-slot">contrôler vitesse robot</div>
+                <div class="block-code">robot.control(0.25, 0, 0)</div>
+              </div>
+              <div class="scratch-block motion" draggable="true" data-code="robot.control(0, 0.2, 0)">
+                <div class="block-label">↔️ Déplacement latéral</div>
+                <div class="block-slot">se déplacer latéralement</div>
+                <div class="block-code">robot.control(0, 0.2, 0)</div>
+              </div>
+              <div class="scratch-block motion" draggable="true" data-code="robot.control(0.25, 0.15, 0)">
+                <div class="block-label">↗️ Déplacement diagonal</div>
+                <div class="block-slot">se déplacer en diagonale</div>
+                <div class="block-code">robot.control(0.25, 0.15, 0)</div>
+              </div>
+              <div class="scratch-block motion" draggable="true" data-code="robot.control(0, 0, math.radians(45))">
+                <div class="block-label">🔄 Rotation sur place</div>
+                <div class="block-slot">tourner de <span class="number">45</span> degrés</div>
+                <div class="block-code">robot.control(0, 0, math.radians(45))</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MENU 4 : PERCEPTION -->
+          <div class="accordion-item">
+            <div class="accordion-header" data-target="tab-perception">
+              <span class="accordion-icon">📡</span>
+              <span class="accordion-title">Perception</span>
+              <span class="accordion-arrow">▶</span>
+            </div>
+            <div class="accordion-content" id="tab-perception">
+              <div class="scratch-block sensing" draggable="true" data-code="client.green1.position">
+                <div class="block-label">📍 Position</div>
+                <div class="block-slot">position du robot</div>
+                <div class="block-code">client.green1.position</div>
+              </div>
+              <div class="scratch-block sensing" draggable="true" data-code="client.green1.orientation">
+                <div class="block-label">🧭 Orientation</div>
+                <div class="block-slot">orientation du robot</div>
+                <div class="block-code">client.green1.orientation</div>
+              </div>
+              <div class="scratch-block sensing" draggable="true" data-code="client.green1.pose">
+                <div class="block-label">📍 Pose</div>
+                <div class="block-slot">pose du robot (x, y, theta)</div>
+                <div class="block-code">client.green1.pose</div>
+              </div>
+              <div class="scratch-block sensing" draggable="true" data-code="client.ball">
+                <div class="block-label">⚪ Balle</div>
+                <div class="block-slot">position de la balle</div>
+                <div class="block-code">client.ball</div>
+              </div>
+              <div class="scratch-block sensing" draggable="true" data-code="np.linalg.norm(ball - robot.position)">
+                <div class="block-label">📏 Distance balle</div>
+                <div class="block-slot">distance balle → robot</div>
+                <div class="block-code">np.linalg.norm(ball - robot.position)</div>
+              </div>
+              <div class="scratch-block sensing" draggable="true" data-code="np.arctan2(ball[1] - robot.position[1], ball[0] - robot.position[0])">
+                <div class="block-label">🧭 Angle vers balle</div>
+                <div class="block-slot">angle du robot vers la balle</div>
+                <div class="block-code">np.arctan2(ball[1] - robot.position[1], ball[0] - robot.position[0])</div>
+              </div>
+              <div class="scratch-block sensing" draggable="true" data-code="ball_speed = (ball - old_ball) / dt">
+                <div class="block-label">💨 Vitesse balle</div>
+                <div class="block-slot">calculer vitesse de la balle</div>
+                <div class="block-code">ball_speed = (ball - old_ball) / dt</div>
+              </div>
+              <div class="scratch-block sensing" draggable="true" data-code="abs(ball[0]) < constants.defense_area_length and abs(ball[1]) < constants.defense_area_width/2">
+                <div class="block-label">🛡️ Balle en défense</div>
+                <div class="block-slot">balle dans zone défensive ?</div>
+                <div class="block-code">abs(ball[0]) < constants.defense_area_length and abs(ball[1]) < constants.defense_area_width/2</div>
+              </div>
+              <div class="scratch-block sensing" draggable="true" data-code="min(robots, key=lambda r: np.linalg.norm(r.position - ball))">
+                <div class="block-label">🎯 Plus proche balle</div>
+                <div class="block-slot">robot le plus proche de la balle</div>
+                <div class="block-code">min(robots, key=lambda r: np.linalg.norm(r.position - ball))</div>
+              </div>
+              <div class="scratch-block sensing" draggable="true" data-code="np.linalg.norm(robot.position - np.array([constants.field_length/2, 0]))">
+                <div class="block-label">🎯 Distance but</div>
+                <div class="block-slot">distance jusqu'au but adverse</div>
+                <div class="block-code">np.linalg.norm(robot.position - np.array([constants.field_length/2, 0]))</div>
+              </div>
+              <div class="scratch-block sensing" draggable="true" data-code="client.green2.position">
+                <div class="block-label">👥 Coéquipier</div>
+                <div class="block-slot">position du coéquipier</div>
+                <div class="block-code">client.green2.position</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MENU 5 : DÉCISION -->
+          <div class="accordion-item">
+            <div class="accordion-header" data-target="tab-decision">
+              <span class="accordion-icon">🧠</span>
+              <span class="accordion-title">Décision</span>
+              <span class="accordion-arrow">▶</span>
+            </div>
+            <div class="accordion-content" id="tab-decision">
+              <div class="scratch-block decision" draggable="true" data-code="role = 'attaquant'">
+                <div class="block-label">🎯 Assigner rôle</div>
+                <div class="block-slot">définir rôle <span class="text">attaquant</span></div>
+                <div class="block-code">role = 'attaquant'</div>
+              </div>
+              <div class="scratch-block decision" draggable="true" data-code="role = 'defenseur'">
+                <div class="block-label">🛡️ Assigner rôle</div>
+                <div class="block-slot">définir rôle <span class="text">défenseur</span></div>
+                <div class="block-code">role = 'defenseur'</div>
+              </div>
+              <div class="scratch-block decision" draggable="true" data-code="role = 'gardien'">
+                <div class="block-label">🧤 Assigner rôle</div>
+                <div class="block-slot">définir rôle <span class="text">gardien</span></div>
+                <div class="block-code">role = 'gardien'</div>
+              </div>
+              <div class="scratch-block decision" draggable="true" data-code="if role == 'attaquant': attack() else: defend()">
+                <div class="block-label">🧠 Décision rôle</div>
+                <div class="block-slot">si attaquant → attaquer, sinon défendre</div>
+                <div class="block-code">if role == 'attaquant': attack() else: defend()</div>
+              </div>
+              <div class="scratch-block decision" draggable="true" data-code="if danger: defend() elif opportunity: attack()">
+                <div class="block-label">⚖️ Prioriser action</div>
+                <div class="block-slot">si danger → défendre, si opportunité → attaquer</div>
+                <div class="block-code">if danger: defend() elif opportunity: attack()</div>
+              </div>
+              <div class="scratch-block decision" draggable="true" data-code="robot_state = 'idle'">
+                <div class="block-label">📊 État robot</div>
+                <div class="block-slot">définir état <span class="text">inactif</span></div>
+                <div class="block-code">robot_state = 'idle'</div>
+              </div>
+              <div class="scratch-block decision" draggable="true" data-code="robot_state = 'kicking'">
+                <div class="block-label">🔄 Changer état</div>
+                <div class="block-slot">changer état → <span class="text">tir</span></div>
+                <div class="block-code">robot_state = 'kicking'</div>
+              </div>
+              <div class="scratch-block decision" draggable="true" data-code="if robot_has_ball:">
+                <div class="block-label">⚽ Possession balle</div>
+                <div class="block-slot">si robot a la balle</div>
+                <div class="block-code">if robot_has_ball:</div>
+              </div>
+              <div class="scratch-block decision" draggable="true" data-code="if time.time() - last_kick > 3:">
+                <div class="block-label">⏱️ Recharge tir</div>
+                <div class="block-slot">si prêt à tirer</div>
+                <div class="block-code">if time.time() - last_kick > 3:</div>
+              </div>
+              <div class="scratch-block decision" draggable="true" data-code="future_ball()">
+                <div class="block-label">🔮 Prédire balle</div>
+                <div class="block-slot">prédire position future balle</div>
+                <div class="block-code">future_ball()</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MENU 6 : ACTION -->
+          <div class="accordion-item">
+            <div class="accordion-header" data-target="tab-action">
+              <span class="accordion-icon">🎯</span>
+              <span class="accordion-title">Action</span>
+              <span class="accordion-arrow">▶</span>
+            </div>
+            <div class="accordion-content" id="tab-action">
+              <div class="scratch-block action" draggable="true" data-code="client.green1.kick(0.8)">
+                <div class="block-label">⚽ Tirer</div>
+                <div class="block-slot">tirer puissance <span class="number">0.8</span></div>
+                <div class="block-code">client.green1.kick(0.8)</div>
+              </div>
+              <div class="scratch-block action" draggable="true" data-code="attack(robot, 'goal_blue', use_future_ball=True)">
+                <div class="block-label">🎯 Attaque intelligente</div>
+                <div class="block-slot">attaquer le but <span class="text">bleu</span></div>
+                <div class="block-code">attack(robot, 'goal_blue', use_future_ball=True)</div>
+              </div>
+              <div class="scratch-block action" draggable="true" data-code="attack(robot, 'goal_green', use_future_ball=True)">
+                <div class="block-label">🎯 Attaque intelligente</div>
+                <div class="block-slot">attaquer le but <span class="text">vert</span></div>
+                <div class="block-code">attack(robot, 'goal_green', use_future_ball=True)</div>
+              </div>
+              <div class="scratch-block action" draggable="true" data-code="robot.dribble(target)">
+                <div class="block-label">🏃 Dribbler</div>
+                <div class="block-slot">dribbler vers la cible</div>
+                <div class="block-code">robot.dribble(target)</div>
+              </div>
+              <div class="scratch-block action" draggable="true" data-code="robot.control_ball()">
+                <div class="block-label">⚽ Contrôler balle</div>
+                <div class="block-slot">garder la balle sous contrôle</div>
+                <div class="block-code">robot.control_ball()</div>
+              </div>
+              <div class="scratch-block action" draggable="true" data-code="robot.pass(client.green2.position)">
+                <div class="block-label">↗️ Passer</div>
+                <div class="block-slot">passer à coéquipier</div>
+                <div class="block-code">robot.pass(client.green2.position)</div>
+              </div>
+              <div class="scratch-block action" draggable="true" data-code="robot.kick(1.0)">
+                <div class="block-label">💥 Tir puissant</div>
+                <div class="block-slot">tirer à <span class="number">100</span>% puissance</div>
+                <div class="block-code">robot.kick(1.0)</div>
+              </div>
+              <div class="scratch-block action" draggable="true" data-code="robot.kick(0.5)">
+                <div class="block-label">🎯 Tir précis</div>
+                <div class="block-slot">tirer à <span class="number">50</span>% puissance</div>
+                <div class="block-code">robot.kick(0.5)</div>
+              </div>
+              <div class="scratch-block action" draggable="true" data-code="robot.aim(target)">
+                <div class="block-label">🎯 Viser</div>
+                <div class="block-slot">orienter robot vers cible</div>
+                <div class="block-code">robot.aim(target)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MENU 7 : ÉQUIPE -->
+          <div class="accordion-item">
+            <div class="accordion-header" data-target="tab-equipe">
+              <span class="accordion-icon">👥</span>
+              <span class="accordion-title">Équipe</span>
+              <span class="accordion-arrow">▶</span>
+            </div>
+            <div class="accordion-content" id="tab-equipe">
+              <div class="scratch-block team" draggable="true" data-code="def attack_strategy(robot, dt):">
+                <div class="block-label">⚡ Stratégie attaque</div>
+                <div class="block-slot">définir stratégie d'attaque</div>
+                <div class="block-code">def attack_strategy(robot, dt):</div>
+              </div>
+              <div class="scratch-block team" draggable="true" data-code="def defense_strategy(robot, dt):">
+                <div class="block-label">🛡️ Stratégie défense</div>
+                <div class="block-slot">définir stratégie de défense</div>
+                <div class="block-code">def defense_strategy(robot, dt):</div>
+              </div>
+              <div class="scratch-block team" draggable="true" data-code="formations = {'attaque': ['green1', 'green2'], 'defense': ['blue1', 'blue2']}">
+                <div class="block-label">📋 Formation</div>
+                <div class="block-slot">définir formation d'équipe</div>
+                <div class="block-code">formations = {'attaque': ['green1', 'green2'], 'defense': ['blue1', 'blue2']}</div>
+              </div>
+              <div class="scratch-block team" draggable="true" data-code="formation = 'defensive'">
+                <div class="block-label">🔄 Changer formation</div>
+                <div class="block-slot">changer formation → <span class="text">défensive</span></div>
+                <div class="block-code">formation = 'defensive'</div>
+              </div>
+              <div class="scratch-block team" draggable="true" data-code="formation = 'offensive'">
+                <div class="block-label">🔄 Changer formation</div>
+                <div class="block-slot">changer formation → <span class="text">offensive</span></div>
+                <div class="block-code">formation = 'offensive'</div>
+              </div>
+              <div class="scratch-block team" draggable="true" data-code="message = {'from': 'green1', 'to': 'green2', 'data': 'I have the ball'}">
+                <div class="block-label">💬 Communication</div>
+                <div class="block-slot">envoyer message à coéquipier</div>
+                <div class="block-code">message = {'from': 'green1', 'to': 'green2', 'data': 'I have the ball'}</div>
+              </div>
+              <div class="scratch-block team" draggable="true" data-code="if green1.has_ball: green2.position = np.array([0.3, 0])">
+                <div class="block-label">⚽ Coordination offensive</div>
+                <div class="block-slot">si balle → coéquipier se place</div>
+                <div class="block-code">if green1.has_ball: green2.position = np.array([0.3, 0])</div>
+              </div>
+              <div class="scratch-block team" draggable="true" data-code="if ball[0] < 0: blue1.goto(defensive_position)">
+                <div class="block-label">🛡️ Coordination défensive</div>
+                <div class="block-slot">si balle → défenseur se place</div>
+                <div class="block-code">if ball[0] < 0: blue1.goto(defensive_position)</div>
+              </div>
+              <div class="scratch-block team" draggable="true" data-code="robot.mark(opponent)">
+                <div class="block-label">🔒 Marquer adversaire</div>
+                <div class="block-slot">marquer robot adverse</div>
+                <div class="block-code">robot.mark(opponent)</div>
+              </div>
+              <div class="scratch-block team" draggable="true" data-code="robot.cover(zone)">
+                <div class="block-label">📐 Couvrir zone</div>
+                <div class="block-slot">couvrir une zone du terrain</div>
+                <div class="block-code">robot.cover(zone)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MENU 8 : CONTRÔLE -->
+          <div class="accordion-item">
+            <div class="accordion-header" data-target="tab-controle">
+              <span class="accordion-icon">🎮</span>
+              <span class="accordion-title">Contrôle</span>
+              <span class="accordion-arrow">▶</span>
+            </div>
+            <div class="accordion-content" id="tab-controle">
+              <div class="scratch-block control" draggable="true" data-code="def strategy():">
+                <div class="block-label">▶️ Démarrer stratégie</div>
+                <div class="block-slot">définir la stratégie principale</div>
+                <div class="block-code">def strategy():</div>
+              </div>
+              <div class="scratch-block control" draggable="true" data-code="stop = True">
+                <div class="block-label">⏹️ Arrêter stratégie</div>
+                <div class="block-slot">arrêter la stratégie</div>
+                <div class="block-code">stop = True</div>
+              </div>
+              <div class="scratch-block control" draggable="true" data-code="if score < 0: strategy = 'attaque'">
+                <div class="block-label">📊 Stratégie adaptative</div>
+                <div class="block-slot">si score négatif → attaque</div>
+                <div class="block-code">if score < 0: strategy = 'attaque'</div>
+              </div>
+              <div class="scratch-block control" draggable="true" data-code="if time > 240: strategy = 'attaque_urgence'">
+                <div class="block-label">⏱️ Gestion du temps</div>
+                <div class="block-slot">si fin match → attaque urgente</div>
+                <div class="block-code">if time > 240: strategy = 'attaque_urgence'</div>
+              </div>
+              <div class="scratch-block control" draggable="true" data-code="if penalty: robot.goto(penalty_position)">
+                <div class="block-label">🔴 Gestion pénalités</div>
+                <div class="block-slot">si pénalité → se placer</div>
+                <div class="block-code">if penalty: robot.goto(penalty_position)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MENU 9 : CONSTANTES -->
+          <div class="accordion-item">
+            <div class="accordion-header" data-target="tab-constantes">
+              <span class="accordion-icon">📐</span>
+              <span class="accordion-title">Constantes</span>
+              <span class="accordion-arrow">▶</span>
+            </div>
+            <div class="accordion-content" id="tab-constantes">
+              <div class="scratch-block constants" draggable="true" data-code="constants.field_length">
+                <div class="block-label">📐 Longueur terrain</div>
+                <div class="block-slot">longueur du terrain</div>
+                <div class="block-code">constants.field_length</div>
+              </div>
+              <div class="scratch-block constants" draggable="true" data-code="constants.field_width">
+                <div class="block-label">📐 Largeur terrain</div>
+                <div class="block-slot">largeur du terrain</div>
+                <div class="block-code">constants.field_width</div>
+              </div>
+              <div class="scratch-block constants" draggable="true" data-code="constants.goal_width">
+                <div class="block-label">🥅 Largeur but</div>
+                <div class="block-slot">largeur du but</div>
+                <div class="block-code">constants.goal_width</div>
+              </div>
+              <div class="scratch-block constants" draggable="true" data-code="constants.defense_area_width">
+                <div class="block-label">🛡️ Zone défense</div>
+                <div class="block-slot">largeur zone défensive</div>
+                <div class="block-code">constants.defense_area_width</div>
+              </div>
+              <div class="scratch-block constants" draggable="true" data-code="constants.ball_radius">
+                <div class="block-label">⚪ Rayon balle</div>
+                <div class="block-slot">rayon de la balle</div>
+                <div class="block-code">constants.ball_radius</div>
+              </div>
+              <div class="scratch-block constants" draggable="true" data-code="constants.robot_radius">
+                <div class="block-label">🤖 Rayon robot</div>
+                <div class="block-slot">rayon du robot</div>
+                <div class="block-code">constants.robot_radius</div>
+              </div>
+              <div class="scratch-block constants" draggable="true" data-code="constants.game_duration">
+                <div class="block-label">⏱️ Durée match</div>
+                <div class="block-slot">durée du match</div>
+                <div class="block-code">constants.game_duration</div>
+              </div>
+              <div class="scratch-block constants" draggable="true" data-code="constants.ball_deceleration">
+                <div class="block-label">⚙️ Décélération</div>
+                <div class="block-slot">décélération de la balle</div>
+                <div class="block-code">constants.ball_deceleration</div>
+              </div>
+              <div class="scratch-block constants" draggable="true" data-code="constants.defense_area_length">
+                <div class="block-label">📐 Longueur défense</div>
+                <div class="block-slot">longueur zone défensive</div>
+                <div class="block-code">constants.defense_area_length</div>
+              </div>
+              <div class="scratch-block constants" draggable="true" data-code="constants.carpet_length">
+                <div class="block-label">📐 Longueur tapis</div>
+                <div class="block-slot">longueur du tapis</div>
+                <div class="block-code">constants.carpet_length</div>
+              </div>
+              <div class="scratch-block constants" draggable="true" data-code="constants.carpet_width">
+                <div class="block-label">📐 Largeur tapis</div>
+                <div class="block-slot">largeur du tapis</div>
+                <div class="block-code">constants.carpet_width</div>
+              </div>
+              <div class="scratch-block constants" draggable="true" data-code="constants.border_size">
+                <div class="block-label">🟩 Bordure</div>
+                <div class="block-slot">taille de la bordure</div>
+                <div class="block-code">constants.border_size</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MENU 10 : STRUCTURES -->
+          <div class="accordion-item">
+            <div class="accordion-header" data-target="tab-structures">
+              <span class="accordion-icon">🔄</span>
+              <span class="accordion-title">Structures</span>
+              <span class="accordion-arrow">▶</span>
+            </div>
+            <div class="accordion-content" id="tab-structures">
+              <div class="scratch-block loop" draggable="true" data-code="for i in range(10):">
+                <div class="block-label">🔁 Boucle</div>
+                <div class="block-slot">répéter <span class="number">10</span> fois</div>
+                <div class="block-code">for i in range(10):</div>
+              </div>
+              <div class="scratch-block loop" draggable="true" data-code="while True:">
+                <div class="block-label">♾️ Boucle infinie</div>
+                <div class="block-slot">répéter indéfiniment</div>
+                <div class="block-code">while True:</div>
+              </div>
+              <div class="scratch-block condition" draggable="true" data-code="if condition:">
+                <div class="block-label">❓ Condition</div>
+                <div class="block-slot">si <span class="text">condition</span> alors</div>
+                <div class="block-code">if condition:</div>
+              </div>
+              <div class="scratch-block condition" draggable="true" data-code="if ball is not None:">
+                <div class="block-label">❓ Balle détectée</div>
+                <div class="block-slot">si balle <span class="text">détectée</span></div>
+                <div class="block-code">if ball is not None:</div>
+              </div>
+              <div class="scratch-block condition" draggable="true" data-code="if ball[0] > 0:">
+                <div class="block-label">❓ Balle droite</div>
+                <div class="block-slot">si balle dans moitié <span class="text">droite</span></div>
+                <div class="block-code">if ball[0] > 0:</div>
+              </div>
+              <div class="scratch-block condition" draggable="true" data-code="if ball[0] < 0:">
+                <div class="block-label">❓ Balle gauche</div>
+                <div class="block-slot">si balle dans moitié <span class="text">gauche</span></div>
+                <div class="block-code">if ball[0] < 0:</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Panneau central : Éditeur de code -->
+      <div class="code-panel">
+        <div class="panel-header">
+          <span>💻 Éditeur Python</span>
+          <div class="editor-actions">
+            <button class="btn-icon" id="formatCode" title="Formater">✨</button>
+            <button class="btn-icon" id="generateCode" title="Générer le code final">⚡</button>
+          </div>
+        </div>
+        <div class="code-editor-wrapper">
+          <div class="line-numbers" id="lineNumbers">1</div>
+          <textarea id="codeEditor" spellcheck="false" placeholder="# Écrivez votre code ici..."></textarea>
+        </div>
+        <div class="code-stats">
+          <span id="lineCount">Lignes : 0</span>
+          <span id="charCount">Caractères : 0</span>
+        </div>
+      </div>
+
+      <!-- Panneau droit : Console -->
+      <div class="output-panel">
+        <div class="panel-header">
+          <span>📟 Console</span>
+          <button class="btn-icon" id="clearConsole" title="Effacer la console">🗑️</button>
+        </div>
+        <div class="console-output" id="consoleOutput">
+          <div class="console-line system">⚽ Éditeur RSK prêt</div>
+          <div class="console-line system">✏️ Écrivez du code ou glissez-déposez des blocs</div>
+          <div class="console-line system">📦 Imports automatiques : rsk, math, constants</div>
+        </div>
+        <div class="console-input-wrapper">
+          <input type="text" id="consoleInput" placeholder="Commande console..." />
+          <button id="sendConsoleCmd">⏎</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Barre d'exécution -->
+    <div class="execution-bar">
+      <div class="execution-left">
+        <button id="executeBtn" class="execute-button">
+          <span class="icon">▶</span> Exécuter
+        </button>
+        <button id="stopBtn" class="stop-button">
+          <span class="icon">⏹</span> Arrêter
+        </button>
+        <button id="debugBtn" class="debug-button">
+          <span class="icon">🐛</span> Debug
+        </button>
+      </div>
+      <div class="execution-right">
+        <span class="target-display" id="targetDisplay">🎯 Cible : non définie</span>
+        <span id="statusMessage" class="status-message">💡 Prêt</span>
+      </div>
+    </div>
+
+    <!-- Pied de page -->
+    <footer class="scratch-footer">
+      <span>⚡ RSK Studio — Robot Soccer Kit</span>
+      <span class="footer-separator">|</span>
+      <span id="currentTime"></span>
+    </footer>
+
+  </div>
+
+  <!-- Pop-up IP -->
+  <div id="ipModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span class="modal-icon">🌐</span>
+        <h2>Configuration de l'envoi</h2>
+        <span class="close-btn" id="closeModalBtn">&times;</span>
+      </div>
+      <div class="modal-body">
+        <p>Veuillez saisir les informations de la cible :</p>
+        <div class="input-group">
+          <label for="ipInput">Adresse IP :</label>
+          <input type="text" id="ipInput" placeholder="ex: 192.168.1.100" value="127.0.0.1" />
+        </div>
+        <div class="input-group">
+          <label for="portInput">Port :</label>
+          <input type="number" id="portInput" placeholder="ex: 8080" value="8080" />
+        </div>
+        <div class="input-group">
+          <label for="protocolSelect">Protocole :</label>
+          <select id="protocolSelect">
+            <option value="http">HTTP</option>
+            <option value="https">HTTPS</option>
+            <option value="ws">WebSocket</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelModalBtn">Annuler</button>
+        <button class="btn btn-primary" id="confirmModalBtn">
+          <span class="icon">🚀</span> Envoyer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
