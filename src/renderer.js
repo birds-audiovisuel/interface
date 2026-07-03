@@ -50,6 +50,29 @@ let currentTarget = null;
 let blocksVisible = true;
 
 // ========================================
+// GESTION DES PROCESSUS (version simplifiée)
+// ========================================
+
+let currentProcess = null;
+let currentPID = null;
+
+// Fonction pour arrêter le processus (simulée)
+function stopPythonProcess() {
+  if (currentPID !== null) {
+    addConsoleLine(`⏹️ Arrêt du processus ${currentPID}...`, 'warning');
+    // Simuler l'arrêt
+    currentProcess = null;
+    currentPID = null;
+    isExecuting = false;
+    statusMessage.textContent = '⏹️ Arrêté';
+    statusMessage.className = 'status-message';
+    addConsoleLine('✅ Processus arrêté (simulation)', 'success');
+  } else {
+    addConsoleLine('ℹ️ Aucun processus en cours', 'system');
+  }
+}
+
+// ========================================
 // FONCTIONS DE BASE
 // ========================================
 
@@ -145,19 +168,16 @@ document.querySelectorAll('.accordion-header').forEach(header => {
     const parent = this.parentElement;
     const isActive = parent.classList.contains('active');
     
-    // Fermer tous les autres menus
     document.querySelectorAll('.accordion-item').forEach(item => {
       item.classList.remove('active');
     });
     
-    // Ouvrir ou fermer celui-ci
     if (!isActive) {
       parent.classList.add('active');
     }
   });
 });
 
-// Ouvrir le premier menu par défaut
 const firstAccordion = document.querySelector('.accordion-item');
 if (firstAccordion) {
   firstAccordion.classList.add('active');
@@ -230,13 +250,22 @@ function sendConsoleCommand() {
     consoleOutput.innerHTML = '';
     addConsoleLine('🧹 Console effacée', 'system');
   } else if (cmd.toLowerCase() === 'help') {
-    addConsoleLine('📚 Commandes : clear, help, version, echo, generate, stats', 'info');
+    addConsoleLine('📚 Commandes : clear, help, version, echo, generate, stats, kill', 'info');
   } else if (cmd.toLowerCase() === 'version') {
     addConsoleLine('📦 RSK Editor v2.0', 'info');
   } else if (cmd.toLowerCase() === 'generate') {
     generateCode.click();
   } else if (cmd.toLowerCase() === 'stats') {
     addConsoleLine(`📊 ${codeEditor.value.split('\n').length} lignes, ${codeEditor.value.length} caractères`, 'info');
+    if (currentPID !== null) {
+      addConsoleLine(`🆕 PID actuel : ${currentPID}`, 'info');
+    }
+  } else if (cmd.toLowerCase() === 'kill') {
+    if (currentPID !== null) {
+      stopPythonProcess();
+    } else {
+      addConsoleLine('ℹ️ Aucun processus en cours', 'system');
+    }
   } else if (cmd.toLowerCase().startsWith('echo ')) {
     addConsoleLine(`📢 ${cmd.substring(5)}`, 'output');
   } else {
@@ -244,6 +273,57 @@ function sendConsoleCommand() {
   }
   consoleInput.value = '';
   consoleInput.focus();
+}
+
+// ========================================
+// EXÉCUTION DU CODE (version corrigée)
+// ========================================
+
+function executeCode(ip, port, protocol) {
+  const fullCode = generateFullCode();
+  if (!fullCode.trim()) {
+    statusMessage.textContent = '⚠️ Aucun code !';
+    statusMessage.className = 'status-message error';
+    addConsoleLine('⚠️ Aucun code à exécuter', 'error');
+    return;
+  }
+
+  // Simuler l'arrêt du processus précédent
+  if (currentPID !== null) {
+    addConsoleLine(`🔄 Arrêt du processus précédent (PID: ${currentPID})...`, 'warning');
+    currentProcess = null;
+    currentPID = null;
+    isExecuting = false;
+  }
+
+  isExecuting = true;
+  currentPID = Math.floor(Math.random() * 10000) + 1000; // PID simulé
+  statusMessage.textContent = `⏳ Exécution...`;
+  statusMessage.className = 'status-message';
+  addConsoleLine(`🚀 Exécution du script Python`, 'info');
+  addConsoleLine(`📝 ${fullCode.split('\n').length} lignes de code`, 'system');
+  addConsoleLine(`🆕 Nouveau PID (simulé): ${currentPID}`, 'info');
+
+  // Simuler l'exécution
+  setTimeout(() => {
+    const hasClient = fullCode.includes('rsk.Client');
+    const hasRobot = fullCode.includes('client.green') || fullCode.includes('client.blue');
+    
+    if (hasClient && hasRobot) {
+      addConsoleLine('✅ Exécution terminée avec succès !', 'success');
+      statusMessage.textContent = '✅ Succès';
+      statusMessage.className = 'status-message success';
+    } else {
+      addConsoleLine('⚠️ Code exécuté mais structure RSK incomplète', 'warning');
+      statusMessage.textContent = '⚠️ Exécution partielle';
+      statusMessage.className = 'status-message';
+    }
+    
+    // Simuler la fin du processus
+    currentPID = null;
+    currentProcess = null;
+    isExecuting = false;
+  }, 1500);
 }
 
 // ========================================
@@ -284,39 +364,9 @@ function confirmAndSend() {
   currentTarget = { ip, port, protocol };
   targetDisplay.textContent = `🎯 ${protocol}://${ip}:${port}`;
   closeModal();
+  
+  // Exécuter le code
   executeCode(ip, port, protocol);
-}
-
-function executeCode(ip, port, protocol) {
-  const fullCode = generateFullCode();
-  if (!fullCode.trim()) {
-    statusMessage.textContent = '⚠️ Aucun code !';
-    statusMessage.className = 'status-message error';
-    addConsoleLine('⚠️ Aucun code à exécuter', 'error');
-    return;
-  }
-
-  isExecuting = true;
-  statusMessage.textContent = `⏳ Envoi...`;
-  statusMessage.className = 'status-message';
-  addConsoleLine(`🚀 Envoi vers ${protocol}://${ip}:${port}`, 'info');
-  addConsoleLine(`📝 ${fullCode.split('\n').length} lignes`, 'system');
-
-  setTimeout(() => {
-    const hasClient = fullCode.includes('rsk.Client');
-    const hasRobot = fullCode.includes('client.green') || fullCode.includes('client.blue');
-    
-    if (hasClient && hasRobot) {
-      addConsoleLine('✅ Envoi réussi !', 'success');
-      statusMessage.textContent = `✅ Envoyé vers ${protocol}://${ip}:${port}`;
-      statusMessage.className = 'status-message success';
-    } else {
-      addConsoleLine('❌ Code invalide', 'error');
-      statusMessage.textContent = '❌ Échec - Code invalide';
-      statusMessage.className = 'status-message error';
-    }
-    isExecuting = false;
-  }, 1500);
 }
 
 // ========================================
@@ -345,11 +395,10 @@ confirmModalBtn.addEventListener('click', confirmAndSend);
 // ========================================
 
 stopBtn.addEventListener('click', () => {
-  if (isExecuting) {
-    isExecuting = false;
-    statusMessage.textContent = '⏹️ Arrêté';
-    statusMessage.className = 'status-message';
-    addConsoleLine('⏹️ Arrêté', 'error');
+  if (currentPID !== null) {
+    stopPythonProcess();
+  } else {
+    addConsoleLine('ℹ️ Aucune exécution en cours', 'system');
   }
 });
 
@@ -362,6 +411,9 @@ debugBtn.addEventListener('click', () => {
   addConsoleLine(`🤖 Robots : ${(code.match(/client\.(green|blue)/g) || []).length}`, 'info');
   if (currentTarget) {
     addConsoleLine(`🎯 Cible : ${currentTarget.protocol}://${currentTarget.ip}:${currentTarget.port}`, 'info');
+  }
+  if (currentPID !== null) {
+    addConsoleLine(`🆕 PID actif : ${currentPID}`, 'info');
   }
 });
 
@@ -394,6 +446,7 @@ toggleBlocks.addEventListener('click', () => {
 addConsoleLine('⚽ Éditeur RSK chargé !', 'system');
 addConsoleLine('✏️ Écrivez ou glissez des blocs', 'system');
 addConsoleLine('📦 Imports auto : rsk, math, constants', 'system');
+addConsoleLine('🆕 Gestion PID activée (mode simulation)', 'system');
 
 statusMessage.textContent = '💡 Prêt';
 statusMessage.className = 'status-message';
